@@ -1,0 +1,11 @@
+browser-use
+pyperclip==1.9.0
+gradio==5.23.1
+json-repair
+langchain-mistralai==0.2.4
+langchain-google-genai==2.0.8
+MainContentExtractor==0.0.4
+lxml_html_clean
+
+# Install this manually
+# playwright install --with-deps chromium
