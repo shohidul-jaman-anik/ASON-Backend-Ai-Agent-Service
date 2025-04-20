@@ -30,6 +30,6 @@ COPY . .
 # Expose port
 EXPOSE 5000
 
-ENV GEMINI_API_KEY="dummy-key"
+ENV GEMINI_API_KEY="AIzaSyAWPFJNvWQwPMr-2kznu9PdGjqDmNvauiI"
 
-CMD ["hypercorn", "appws:app", "--bind", "0.0.0.0:5000", "--worker-class", "trio"]
+CMD ["hypercorn", "appws:app", "--bind", "0.0.0.0:5000"]
