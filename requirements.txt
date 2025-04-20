@@ -6,6 +6,13 @@ langchain-mistralai==0.2.4
 langchain-google-genai==2.0.8
 MainContentExtractor==0.0.4
 lxml_html_clean
+python-dotenv
+quart
+hypercorn
+playwright
+
+# langchain-google-genai
+# browser-use
 
 # Install this manually
 # playwright install --with-deps chromium

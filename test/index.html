@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+    <html>
+    <head>
+        <title>Agent WebSocket Client</title>
+    </head>
+    <body>
+        <h2>Agent Task Executor</h2>
+        <input type="text" id="taskInput" placeholder="Enter your task" style="width: 300px;">
+        <button onclick="sendMessage()">Execute Task</button>
+        <div id="output" style="margin-top: 20px;"></div>
+
+        <script>
+            const ws = new WebSocket('ws://' + 'localhost:5000' + '/ws');
+            const outputDiv = document.getElementById('output');
+            
+            ws.onmessage = function(event) {
+                const data = JSON.parse(event.data);
+                const messageElement = document.createElement('div');
+                
+                if(data.status === 'success') {
+                    messageElement.innerHTML = `
+                        <strong>Result:</strong><br>
+                        <pre>${data.result}</pre>
+                        <hr>
+                    `;
+                } else {
+                    messageElement.innerHTML = `
+                        <strong style="color: red;">Error:</strong> 
+                        ${data.message}
+                        <hr>
+                    `;
+                }
+                
+                outputDiv.prepend(messageElement);
+            };
+
+            function sendMessage() {
+                const task = document.getElementById('taskInput').value.trim();
+                if(!task) return alert('Please enter a task');
+                
+                ws.send(JSON.stringify({ task: task }));
+                document.getElementById('taskInput').value = '';
+            }
+        </script>
+    </body>
+    </html>
