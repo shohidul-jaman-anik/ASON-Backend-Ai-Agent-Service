@@ -1,0 +1,12 @@
+datetime
+dotenv
+fastapi
+firecrawl
+openai-agents
+pydantic-settings
+pytz
+requests
+typing
+uvicorn
+passlib[bcrypt]
+prisma
